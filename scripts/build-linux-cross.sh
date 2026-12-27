@@ -162,6 +162,7 @@ SysrootifyPrefix=false
 HostSpec=linux-clang
 TargetSpec=$spec
 EOF
+bash "$source_dir/scripts/linux-baseline/build-fcitx.sh" "$install" "$build/fcitx" "$variant"
 symbols="$build/symbols"
 python3 "$source_dir/scripts/package-linux.py" "$install" "$symbols" \
   "${elf_audit_args[@]}" \

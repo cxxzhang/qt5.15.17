@@ -48,7 +48,7 @@ def collect(sdk_root, verification_root, modern_root, targets, variants, run, co
             require(proof.get('gnu_runtime_policy') == 'baseline-system', label + ': legacy GNU policy')
             required = {'ELF ABI/versions/strip', 'matching symbols/debuglink CRC',
                         'selected C++ runtime resolution', 'extracted qmake C++17 consumer',
-                        'offscreen GUI/QML/fonts/TLS runtime'}
+                        'offscreen GUI/QML/fonts/TLS runtime', 'IBus and Fcitx 4/5 plugin loading'}
             require(required <= set(proof.get('checks', [])), label + ': incomplete verification')
             require(toolchains[arch].get('gnu_runtime_policy') == 'baseline-system', label + ': toolchain policy')
             name = 'qt5.15.17_linux_' + arch.replace('-', '_') + ('_debug' if variant == 'debug' else '')

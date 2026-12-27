@@ -73,6 +73,8 @@ jobs:
       with:
         path: build-temp/installed-sdk
         key: unverified-qt-install-${{ matrix.arch }}-${{ matrix.variant }}-${{ steps.toolchain-pin.outputs.sha256 }}-${{ steps.toolchain-pin.outputs.modules }}-${{ hashFiles('Patches/**', 'scripts/build-linux.sh', 'scripts/linux-baseline/build-native-sdk.sh', 'openssl/openssl-1.1.1w.tar.gz') }}
+    - name: Fetch pinned Fcitx Qt sources
+      run: bash scripts/linux-baseline/build-fcitx.sh --fetch
     - name: Build, relocate and verify the baseline SDK
       env:
         ARCH: ${{ matrix.arch }}
@@ -172,6 +174,8 @@ jobs:
       with:
         path: build-temp/installed-sdk
         key: unverified-qt-install-${{ matrix.arch }}-${{ matrix.variant }}-${{ steps.toolchain-pin.outputs.host }}-${{ steps.toolchain-pin.outputs.cross }}-${{ steps.toolchain-pin.outputs.modules }}-${{ hashFiles('Patches/**', 'scripts/build-linux-cross.sh', 'scripts/linux-baseline/build-cross-sdk.sh') }}
+    - name: Fetch pinned Fcitx Qt sources
+      run: bash scripts/linux-baseline/build-fcitx.sh --fetch
     - name: Build and verify the target SDK in its real baseline root
       env:
         ARCH: ${{ matrix.arch }}

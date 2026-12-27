@@ -35,7 +35,7 @@ class AcceptanceGate(unittest.TestCase):
             proof = dict(base, glibc='2.17', gnu_runtime_policy='baseline-system', archives=archives,
                          checks=['ELF ABI/versions/strip', 'matching symbols/debuglink CRC',
                                  'selected C++ runtime resolution', 'extracted qmake C++17 consumer',
-                                 'offscreen GUI/QML/fonts/TLS runtime'])
+                                 'offscreen GUI/QML/fonts/TLS runtime', 'IBus and Fcitx 4/5 plugin loading'])
             self.write(self.proofs / ('verified-' + arch + '-release.json'), proof)
             gnu = dict(base, files={'lib/libQt5Core.so': ['GLIBCXX_3.4.19']}, missing={},
                        maximum_required_versions={'GLIBCXX': 'GLIBCXX_3.4.19', 'CXXABI': 'CXXABI_1.3.7', 'GCC': 'GCC_3.0'})
@@ -58,6 +58,14 @@ class AcceptanceGate(unittest.TestCase):
 
     def test_complete_native_and_cross_matrix(self):
         self.assertEqual(len(self.run_gate()['sdks']), 2)
+
+    def test_missing_input_plugin_check_blocks_acceptance(self):
+        path = self.proofs / 'verified-mips64el-release.json'
+        record = json.loads(path.read_text())
+        record['checks'].remove('IBus and Fcitx 4/5 plugin loading')
+        self.write(path, record)
+        with self.assertRaisesRegex(ValueError, 'incomplete verification'):
+            self.run_gate()
 
     def test_missing_variant_blocks_acceptance(self):
         with self.assertRaisesRegex(ValueError, 'Expected exactly one'):

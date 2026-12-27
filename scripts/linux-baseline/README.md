@@ -1,5 +1,19 @@
 # Requested Linux baselines
 
+## Input methods
+
+Both native and cross builds compile the pinned fcitx5-qt 5.1.3 hybrid
+plugin with the installed SDK's qmake after restoring or building Qt.
+The build adapts `make_unique` and `conditional_t` for the baseline GNU
+headers. Sources, build instructions and licenses ship in `share/fcitx5-qt`.
+Deploy `plugins/platforminputcontexts` alongside the Qt libraries. The host
+must provide a running input method and a Chinese engine. Set `QT_IM_MODULE`
+to `ibus`, `fcitx` or `fcitx5` as appropriate. Both Fcitx keys use the same
+plugin. The extracted SDK smoke test loads the factories and checks keys;
+it does not simulate a desktop session or Chinese text entry.
+
+## Target baselines
+
 This replaces the previous Ubuntu 18.04/Stretch/early-Debian-port build
 baselines. Earlier successful SDKs are historical evidence and do not
 satisfy the new requested limits.

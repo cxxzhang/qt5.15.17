@@ -16,6 +16,11 @@ cat >"$work/main.cpp" <<'EOF'
 #include <QtCore/QEventLoop>
 #include <QtCore/QTimer>
 #include <QtGui/QGuiApplication>
+#ifdef Q_OS_LINUX
+#include <QtCore/QJsonArray>
+#include <QtCore/QJsonObject>
+#include <QtCore/QPluginLoader>
+#endif
 #include <QtGui/QFontDatabase>
 #include <QtNetwork/QSslSocket>
 #include <QtNetwork/QSslKey>
@@ -84,6 +89,18 @@ bool tlsProbe() {
 }
 int main(int argc, char **argv) {
     QGuiApplication app(argc, argv);
+#ifdef Q_OS_LINUX
+    const QString contexts = qEnvironmentVariable("QML2_IMPORT_PATH") + "/../plugins/platforminputcontexts/";
+    for (const QString &name : {QStringLiteral("ibus"), QStringLiteral("fcitx5")}) {
+        QPluginLoader plugin(contexts + "lib" + name + "platforminputcontextplugin.so");
+        const auto keys = plugin.metaData().value("MetaData").toObject().value("Keys").toArray();
+        if (!keys.contains(name) || (name == "fcitx5" && !keys.contains(QStringLiteral("fcitx")))
+                || !plugin.instance()) {
+            qCritical() << plugin.fileName() << keys << plugin.errorString();
+            return 30;
+        }
+    }
+#endif
     const std::string message = "qt-sdk-standard-string";
     const bool stringsMatch = QString::fromStdString(message).toStdString() == message;
     const std::wstring wideMessage = L"qt-sdk-wide-string-\u4e2d\u6587-\U0001f642";

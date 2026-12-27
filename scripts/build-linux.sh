@@ -110,6 +110,8 @@ for runtime in libstdc++.so.6 libgcc_s.so.1; do
 done
 fi
 
+bash "$source_dir/scripts/linux-baseline/build-fcitx.sh" "$install" "$build/fcitx" "$variant"
+
 # Split debug information before changing the ELF segment layout. In
 # particular, old objcopy cannot split some patchelf-expanded executables.
 symbols="$build/symbols"

@@ -1,0 +1,11 @@
+TEMPLATE = lib
+TARGET = fcitx5platforminputcontextplugin
+QT += gui-private widgets dbus
+CONFIG += plugin c++17 no_qt_rpath link_pkgconfig
+CONFIG -= debug_and_release
+PKGCONFIG += xcb xkbcommon
+QMAKE_RPATHDIR += ../../lib
+QMAKE_CXXFLAGS += -g
+INCLUDEPATH += . common qt5/dbusaddons qt5/platforminputcontext
+SOURCES += $$files(qt5/dbusaddons/*.cpp) $$files(qt5/platforminputcontext/*.cpp)
+HEADERS += $$files(qt5/dbusaddons/*.h) $$files(qt5/platforminputcontext/*.h)
